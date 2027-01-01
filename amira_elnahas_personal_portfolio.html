@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amira Elnahas | PharmD Student, Healthcare & AI Portfolio</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldBrand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        goldAccent: {
+                            400: '#fbbf24',
+                            500: '#d4a853',
+                            600: '#b88c38',
+                            700: '#966f26',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 118, 110, 0.14)',
+                        'glow': '0 0 28px rgba(13, 148, 136, 0.30)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* Tech-meets-medical subtle dot grid */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(15, 118, 110, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .dark .bg-grid-pattern {
+            background-image: radial-gradient(rgba(45, 212, 191, 0.12) 1px, transparent 1px);
+        }
+
+        /* Arch portrait frame */
+        .arch-frame {
+            border-radius: 180px 180px 28px 28px;
+        }
+
+        /* Floating Hero Portrait Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+
+        /* Glowing Ring Pulse */
+        @keyframes ringGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.28), 0 0 24px rgba(212, 168, 83, 0.18);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(13, 148, 136, 0), 0 0 36px rgba(13, 148, 136, 0.35);
+            }
+        }
+        .animate-ring-glow {
+            animation: ringGlow 3.5s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.reveal-left {
+            transform: translateX(-24px);
+        }
+        .reveal.reveal-right {
+            transform: translateX(24px);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* Card Lift & Glow */
+        .card-interactive {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .card-interactive:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 36px -12px rgba(15, 118, 110, 0.18);
+        }
+
+        /* Certificate Grid Fade on Filter Switch */
+        @keyframes gridFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .grid-fade {
+            animation: gridFadeIn 0.35s ease-out forwards;
+        }
+
+        /* Top Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #0d9488, #d4a853, #14b8a6);
+            z-index: 100;
+            transition: width 0.08s linear;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-emeraldBrand-200 selection:text-emeraldBrand-900">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800">
+            <div class="w-11 h-11 rounded-full bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4 text-lg">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 id="confirm-title" class="text-lg font-bold mb-1.5">Confirm Deletion</h3>
+            <p id="confirm-message" class="text-sm text-slate-500 dark:text-slate-400 mb-6">Are you sure you want to remove this item?</p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Cancel</button>
+                <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal for Designs -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4" onclick="closeLightbox()">
+        <div class="relative max-w-3xl w-full bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200/20" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-slate-900/70 text-white hover:bg-slate-900 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="bg-slate-100 dark:bg-slate-800 flex items-center justify-center max-h-[65vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="Design Preview" class="w-full h-full object-contain max-h-[65vh]">
+            </div>
+            <div class="p-6">
+                <div class="flex items-center gap-2 mb-2">
+                    <span id="lightbox-cat" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emeraldBrand-100 text-emeraldBrand-800 dark:bg-emeraldBrand-900/40 dark:text-emeraldBrand-300"></span>
+                </div>
+                <h3 id="lightbox-title" class="text-xl font-bold text-slate-900 dark:text-white mb-1"></h3>
+                <p id="lightbox-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin PIN Modal -->
+    <div id="pin-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-xs w-full p-6 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emeraldBrand-100 dark:bg-emeraldBrand-900/40 text-emeraldBrand-700 dark:text-emeraldBrand-300 flex items-center justify-center">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h3 class="font-bold text-base">Owner Admin Mode</h3>
+                </div>
+                <button onclick="closePinModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Enter your PIN to upload your lab coat photo, manage certificates, designs, and email. Visitors remain in read-only mode.</p>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+                <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Enter PIN" required
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500 text-center text-lg font-bold tracking-widest">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldBrand-700 hover:bg-emeraldBrand-800 text-white font-semibold text-sm transition shadow-md">
+                    Unlock Controls
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin: Add Certificate Modal -->
+    <div id="cert-modal" class="fixed inset-0 z-[92] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-lg">Add New Certificate</h3>
+                <button onclick="closeCertModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveNewCertificate(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Certificate Title *</label>
+                    <input id="new-cert-title" type="text" required placeholder="e.g., Clinical Research Basics" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Issuer *</label>
+                        <input id="new-cert-issuer" type="text" required placeholder="e.g., Coursera" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Issue Date</label>
+                        <input id="new-cert-date" type="text" placeholder="e.g., Jan 2027" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Category *</label>
+                        <select id="new-cert-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500">
+                            <option value="Nutrition & Health">Nutrition & Health</option>
+                            <option value="Clinical Pharmacy">Clinical Pharmacy</option>
+                            <option value="Regulatory & Research">Regulatory & Research</option>
+                            <option value="First Aid & Emergency">First Aid & Emergency</option>
+                            <option value="Business, AI & Career">Business, AI & Career</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Credential ID (optional)</label>
+                        <input id="new-cert-id" type="text" placeholder="e.g., ABC123" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeCertModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-emeraldBrand-700 hover:bg-emeraldBrand-800 text-white transition">Save Certificate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin: Add Design Modal -->
+    <div id="design-modal" class="fixed inset-0 z-[92] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-lg">Add Creative Design</h3>
+                <button onclick="closeDesignModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveNewDesign(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Design Title *</label>
+                    <input id="new-design-title" type="text" required placeholder="e.g., Antibiotic Awareness Post" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Category *</label>
+                    <select id="new-design-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500">
+                        <option value="Medical Infographic">Medical Infographic</option>
+                        <option value="Social Media Post">Social Media Post</option>
+                        <option value="Health Campaign">Health Campaign</option>
+                        <option value="Presentation / UI">Presentation / UI</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Short Description</label>
+                    <textarea id="new-design-desc" rows="2" placeholder="Briefly describe this design or project..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Upload Image *</label>
+                    <input id="new-design-file" type="file" accept="image/*" required class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emeraldBrand-50 file:text-emeraldBrand-700 hover:file:bg-emeraldBrand-100">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeDesignModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-emeraldBrand-700 hover:bg-emeraldBrand-800 text-white transition">Upload Design</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin: Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-[92] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-lg">Owner Settings</h3>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveSettings(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Public Contact Email</label>
+                    <input id="setting-email-input" type="email" placeholder="amira.elnahas@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">New Admin PIN (leave blank to keep current)</label>
+                    <input id="setting-pin-input" type="password" inputmode="numeric" placeholder="New PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500">
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-emeraldBrand-700 hover:bg-emeraldBrand-800 text-white transition">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Admin Toolbar -->
+    <div id="admin-toolbar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 text-white backdrop-blur-md px-3 sm:px-4 py-2.5 rounded-2xl shadow-2xl border border-emeraldBrand-500/40 flex items-center gap-2 sm:gap-3 flex-wrap justify-center max-w-[95vw]">
+        <span class="flex items-center gap-1.5 text-xs font-bold text-emeraldBrand-400 px-2">
+            <span class="w-2 h-2 rounded-full bg-emeraldBrand-400 animate-pulse"></span> Admin
+        </span>
+        <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-camera text-emeraldBrand-300"></i> Photo
+            <input type="file" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)">
+        </label>
+        <button onclick="openCertModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-plus text-goldAccent-400"></i> Certificate
+        </button>
+        <button onclick="openDesignModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-palette text-sky-300"></i> Design
+        </button>
+        <button onclick="openSettingsModal()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-gear text-slate-300"></i> Settings
+        </button>
+        <button onclick="lockAdminMode()" class="px-3 py-1.5 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-lock"></i> Lock
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- NAVIGATION BAR                             -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-lg border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emeraldBrand-700 to-emeraldBrand-500 text-white flex items-center justify-center font-display font-extrabold text-sm shadow-md group-hover:scale-105 transition">
+                    AE
+                </div>
+                <div class="leading-tight">
+                    <span class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white block">Amira Elnahas</span>
+                    <span class="text-[10px] font-medium text-emeraldBrand-700 dark:text-emeraldBrand-400 tracking-wide uppercase">PharmD &bull; Tech &bull; Design</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-emeraldBrand-700 dark:hover:text-emeraldBrand-400 transition">About</a>
+                <a href="#experience" class="hover:text-emeraldBrand-700 dark:hover:text-emeraldBrand-400 transition">Experience</a>
+                <a href="#skills" class="hover:text-emeraldBrand-700 dark:hover:text-emeraldBrand-400 transition">Skills</a>
+                <a href="#certificates" class="hover:text-emeraldBrand-700 dark:hover:text-emeraldBrand-400 transition">Certificates</a>
+                <a href="#designs" class="hover:text-emeraldBrand-700 dark:hover:text-emeraldBrand-400 transition">Designs</a>
+                <a href="#contact" class="hover:text-emeraldBrand-700 dark:hover:text-emeraldBrand-400 transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition" aria-label="Toggle Dark Mode">
+                    <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+                <a href="https://www.linkedin.com/in/amira-elnahas-6788392a8/" target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emeraldBrand-700 hover:bg-emeraldBrand-800 text-white text-xs font-bold transition shadow-sm hover:shadow-glow">
+                    <i class="fa-brands fa-linkedin text-sm"></i> LinkedIn
+                </a>
+                <button onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emeraldBrand-700">About</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emeraldBrand-700">Experience</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emeraldBrand-700">Skills</a>
+            <a href="#certificates" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emeraldBrand-700">Certificates</a>
+            <a href="#designs" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emeraldBrand-700">Designs</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-emeraldBrand-700">Contact</a>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 1. HERO SECTION                            -->
+    <!-- ========================================== -->
+    <section id="hero" class="relative overflow-hidden bg-grid-pattern border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-emeraldBrand-400/15 dark:bg-emeraldBrand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-goldAccent-400/15 dark:bg-goldAccent-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Column -->
+                <div class="lg:col-span-7 space-y-6 reveal visible text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-emeraldBrand-200 dark:border-emeraldBrand-800/70 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-goldAccent-500 animate-pulse"></span>
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">Amira Gomaa &bull; Dr. Pharmacist</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                        Amira <span class="text-transparent bg-clip-text bg-gradient-to-r from-emeraldBrand-700 via-emeraldBrand-500 to-goldAccent-500">Elnahas</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg font-medium text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        PharmD Student &nbsp;|&nbsp; Pharmacy Trainee &nbsp;|&nbsp; Pharmaceutical Sciences &nbsp;|&nbsp; <span class="text-emeraldBrand-700 dark:text-emeraldBrand-400 font-semibold">Data Analysis &amp; AI Enthusiast</span>
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm text-slate-500 dark:text-slate-400">
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-goldAccent-500"></i> Cairo, Egypt
+                        </span>
+                        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">&bull;</span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-building-columns text-emeraldBrand-600 dark:text-emeraldBrand-400"></i> Sinai University
+                        </span>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#certificates" class="px-6 py-3.5 rounded-2xl bg-emeraldBrand-700 hover:bg-emeraldBrand-800 text-white font-bold text-sm shadow-lg shadow-emeraldBrand-700/25 hover:-translate-y-0.5 transition flex items-center gap-2">
+                            <i class="fa-solid fa-award"></i> View <span id="hero-cert-btn-count">23</span> Certificates
+                        </a>
+                        <a href="https://www.linkedin.com/in/amira-elnahas-6788392a8/" target="_blank" rel="noopener noreferrer"
+                           class="px-5 py-3.5 rounded-2xl bg-sky-50 dark:bg-sky-900/20 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/50 hover:bg-sky-100 dark:hover:bg-sky-900/40 font-bold text-sm hover:-translate-y-0.5 transition flex items-center gap-2">
+                            <i class="fa-brands fa-linkedin text-base"></i> LinkedIn Profile
+                        </a>
+                        <a href="#contact" class="px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emeraldBrand-500 text-slate-800 dark:text-white font-bold text-sm shadow-sm hover:-translate-y-0.5 transition flex items-center gap-2">
+                            <i class="fa-regular fa-envelope text-goldAccent-500"></i> Contact
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Floating Lab Coat Portrait Column -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-64 sm:w-72 md:w-80 animate-float">
+                        <!-- Gold offset accent border -->
+                        <div class="absolute -inset-2.5 arch-frame border-2 border-goldAccent-500/45 dark:border-goldAccent-400/35 translate-x-2 translate-y-2 pointer-events-none"></div>
+
+                        <div class="relative arch-frame overflow-hidden bg-gradient-to-b from-emeraldBrand-800 to-emeraldBrand-950 aspect-[3/4] shadow-soft border-4 border-white dark:border-slate-900 animate-ring-glow flex items-center justify-center">
+                            <!-- Default Stylized Lab Coat Placeholder -->
+                            <div id="hero-monogram" class="flex flex-col items-center justify-center text-center p-6 select-none">
+                                <div class="w-20 h-20 rounded-full bg-white/10 border border-goldAccent-400/50 flex items-center justify-center mb-4">
+                                    <i class="fa-solid fa-user-doctor text-4xl text-emeraldBrand-200"></i>
+                                </div>
+                                <span class="font-display font-extrabold text-4xl tracking-tight text-white/95">AE</span>
+                                <span class="mt-2 text-xs uppercase tracking-[0.2em] text-goldAccent-400 font-semibold">Dr. Pharmacist</span>
+                                <span class="mt-4 w-12 h-0.5 bg-emeraldBrand-400 rounded-full"></span>
+                            </div>
+                            <!-- Uploaded Full/Half-Length Lab Coat Photo -->
+                            <img id="hero-photo" src="" alt="Amira Elnahas in Lab Coat" class="hidden w-full h-full object-cover object-top">
+                        </div>
+
+                        <!-- Floating Status Badge -->
+                        <div class="absolute -bottom-3 -left-3 sm:-left-6 bg-white dark:bg-slate-900 rounded-2xl px-4 py-2.5 shadow-xl border border-slate-100 dark:border-slate-800 flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-emeraldBrand-50 dark:bg-emeraldBrand-900/40 text-emeraldBrand-700 dark:text-emeraldBrand-300 flex items-center justify-center">
+                                <i class="fa-solid fa-mortar-pestle"></i>
+                            </div>
+                            <div class="text-left leading-tight">
+                                <p class="text-[10px] font-semibold text-slate-400 uppercase">Status</p>
+                                <p class="text-xs font-bold text-slate-800 dark:text-white">#OpenToWork</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Animated Stats Counters Bar -->
+            <div id="stats-bar" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16">
+                <div class="reveal bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm text-center card-interactive">
+                    <p id="stat-certs-counter" class="stat-counter text-3xl font-extrabold font-display text-emeraldBrand-700 dark:text-emeraldBrand-400" data-target="23">0</p>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Certificates</p>
+                </div>
+                <div class="reveal bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm text-center card-interactive">
+                    <p class="stat-counter text-3xl font-extrabold font-display text-slate-900 dark:text-white" data-target="5">0</p>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Categories</p>
+                </div>
+                <div class="reveal bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm text-center card-interactive">
+                    <p class="stat-counter text-3xl font-extrabold font-display text-goldAccent-600 dark:text-goldAccent-400" data-target="2">0</p>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Volunteer Roles</p>
+                </div>
+                <div class="reveal bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm text-center card-interactive">
+                    <p class="stat-counter text-3xl font-extrabold font-display text-slate-900 dark:text-white" data-target="1">0</p>
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Internship</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. ABOUT ME & EDUCATION                    -->
+    <!-- ========================================== -->
+    <section id="about" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Bio Card -->
+            <div class="reveal reveal-left lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-7 sm:p-9 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between card-interactive">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand-700 dark:text-emeraldBrand-400">About Me</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 mb-5 text-slate-900 dark:text-white">Bridging Pharmaceutical Sciences with Data &amp; Creativity</h2>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                        I am a Pharmacy student at <strong>Sinai University</strong> with a strong interest in pharmaceutical sciences, patient education, and continuous professional development.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Through pharmacy training and volunteer activities, I have been developing my communication, teamwork, and interpersonal skills. I am interested in exploring how pharmaceutical knowledge can be combined with <strong>data analysis, artificial intelligence, and marketing</strong> to support better decision-making and professional growth.
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Open To Opportunities</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-emeraldBrand-50 dark:bg-emeraldBrand-900/30 text-emeraldBrand-800 dark:text-emeraldBrand-300 text-xs font-bold border border-emeraldBrand-200/70 dark:border-emeraldBrand-800/50">
+                            <i class="fa-solid fa-pen-nib mr-1.5"></i> Social Media Content Creator
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-300 text-xs font-bold border border-amber-200/70 dark:border-amber-800/50">
+                            <i class="fa-solid fa-bullhorn mr-1.5"></i> Marketing Assistant
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700">
+                            <i class="fa-solid fa-capsules mr-1.5"></i> Pharmacy Trainee &amp; Industry
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Card -->
+            <div class="reveal reveal-right lg:col-span-5 bg-gradient-to-br from-emeraldBrand-800 via-emeraldBrand-900 to-slate-900 text-white rounded-3xl p-7 sm:p-9 shadow-xl flex flex-col justify-between relative overflow-hidden card-interactive">
+                <div class="absolute -top-12 -right-12 w-40 h-40 bg-emeraldBrand-400/20 rounded-full blur-2xl"></div>
+                <div class="relative z-10">
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center text-goldAccent-400 text-xl mb-6 border border-white/15">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand-300">Education</span>
+                    <h3 class="text-2xl font-extrabold mt-2 mb-1">Sinai University</h3>
+                    <p class="text-emeraldBrand-100 font-semibold text-sm mb-4">Doctor of Pharmacy (PharmD)</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Focused on clinical pharmacy, pharmacotherapy, drug safety, regulatory affairs, and evidence-based patient care alongside practical community training.
+                    </p>
+                </div>
+                <div class="relative z-10 mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-xs text-emeraldBrand-200 font-medium">
+                    <span><i class="fa-solid fa-location-dot mr-1.5 text-goldAccent-400"></i> Cairo, Egypt</span>
+                    <span class="px-3 py-1 rounded-full bg-white/10 text-white font-semibold">Faculty of Pharmacy</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. EXPERIENCE & VOLUNTEERING TIMELINE      -->
+    <!-- ========================================== -->
+    <section id="experience" class="py-16 sm:py-20 bg-white dark:bg-slate-900/60 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12 reveal">
+                <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand-700 dark:text-emeraldBrand-400">Career &amp; Community Impact</span>
+                <h2 class="text-3xl font-extrabold mt-2 text-slate-900 dark:text-white">Experience &amp; Volunteering</h2>
+            </div>
+
+            <div class="relative border-l-2 border-emeraldBrand-200 dark:border-emeraldBrand-800/80 ml-4 sm:ml-6 space-y-8 pl-6 sm:pl-9">
+                <!-- Experience: Pharmacy Trainee -->
+                <div class="reveal relative bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 sm:p-7 border border-emeraldBrand-200/80 dark:border-emeraldBrand-800/60 shadow-sm card-interactive">
+                    <span class="absolute -left-[33px] sm:-left-[45px] top-7 w-4 h-4 rounded-full bg-emeraldBrand-600 ring-4 ring-emeraldBrand-100 dark:ring-emeraldBrand-900/50"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">Pharmacy Trainee</h3>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emeraldBrand-700 text-white">Internship</span>
+                        </div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emeraldBrand-50 dark:bg-emeraldBrand-900/30 text-emeraldBrand-700 dark:text-emeraldBrand-300">June 2026 – October 2026</span>
+                    </div>
+                    <p class="text-sm font-semibold text-goldAccent-600 dark:text-goldAccent-400 mb-3">
+                        Dr. Eman Pharmacy <span class="text-slate-400 font-normal">&middot; 5 months &middot; On-site</span>
+                    </p>
+                    <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emeraldBrand-600 dark:text-emeraldBrand-400 mt-1 text-xs shrink-0"></i>
+                            <span>Gained practical exposure to community pharmacy practice and daily pharmacy operations.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emeraldBrand-600 dark:text-emeraldBrand-400 mt-1 text-xs shrink-0"></i>
+                            <span>Developed communication and interpersonal skills through interactions with patients and pharmacy staff.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-emeraldBrand-600 dark:text-emeraldBrand-400 mt-1 text-xs shrink-0"></i>
+                            <span>Learned about professional conduct and the importance of responsible communication in pharmacy practice.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Volunteer 1: Haya Karima -->
+                <div class="reveal relative bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm card-interactive">
+                    <span class="absolute -left-[33px] sm:-left-[45px] top-7 w-4 h-4 rounded-full bg-goldAccent-500 ring-4 ring-amber-100 dark:ring-amber-900/40"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Volunteer Member</h3>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-goldAccent-700 dark:bg-amber-900/30 dark:text-goldAccent-400">Volunteering</span>
+                        </div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Feb 2025 – Present</span>
+                    </div>
+                    <p class="text-sm font-semibold text-emeraldBrand-700 dark:text-emeraldBrand-400 mb-3">
+                        Haya Karima Foundation <span class="text-slate-400 font-normal">(مؤسسة حياة كريمة)</span>
+                    </p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Contributed to community-focused activities involving awareness initiatives and medical team activities.
+                    </p>
+                </div>
+
+                <!-- Volunteer 2: Dr. Omar Hisham Charity Foundation -->
+                <div class="reveal relative bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm card-interactive">
+                    <span class="absolute -left-[33px] sm:-left-[45px] top-7 w-4 h-4 rounded-full bg-emeraldBrand-400 ring-4 ring-emeraldBrand-100 dark:ring-emeraldBrand-900/40"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Medical Volunteer</h3>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-goldAccent-700 dark:bg-amber-900/30 dark:text-goldAccent-400">Volunteering</span>
+                        </div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Jun 2026 – Present</span>
+                    </div>
+                    <p class="text-sm font-semibold text-emeraldBrand-700 dark:text-emeraldBrand-400 mb-3">
+                        Dr. Omar Hisham Charity Foundation
+                    </p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Participated in field and medical volunteering activities in support of community initiatives.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. SKILLS SHOWCASE                         -->
+    <!-- ========================================== -->
+    <section id="skills" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+            <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand-700 dark:text-emeraldBrand-400">Core Competencies</span>
+            <h2 class="text-3xl font-extrabold mt-2 text-slate-900 dark:text-white">Skills &amp; Expertise</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">A multidisciplinary blend of clinical knowledge, nutrition science, and modern digital tools.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="reveal bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-emeraldBrand-400/60 shadow-sm card-interactive">
+                <div class="w-11 h-11 rounded-2xl bg-emeraldBrand-100 dark:bg-emeraldBrand-900/40 text-emeraldBrand-700 dark:text-emeraldBrand-300 flex items-center justify-center text-lg mb-4">
+                    <i class="fa-solid fa-stethoscope"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-4">Clinical &amp; Pharmaceutical</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-pill">Clinical Pharmacy</span>
+                    <span class="skill-pill">Pharmacotherapy</span>
+                    <span class="skill-pill">Pharmacovigilance</span>
+                    <span class="skill-pill">Medication Management &amp; Safety</span>
+                    <span class="skill-pill">Cardiology &amp; Lipid Management</span>
+                    <span class="skill-pill">Nephrology</span>
+                    <span class="skill-pill">Antimicrobial Stewardship</span>
+                    <span class="skill-pill">Pharmaceutical Regulatory Affairs (EDA &amp; CTD Dossier)</span>
+                </div>
+            </div>
+
+            <div class="reveal bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-goldAccent-400/60 shadow-sm card-interactive">
+                <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-900/30 text-goldAccent-700 dark:text-goldAccent-300 flex items-center justify-center text-lg mb-4">
+                    <i class="fa-solid fa-apple-whole"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-4">Nutrition &amp; Healthcare</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-pill">Human Nutrition</span>
+                    <span class="skill-pill">Clinical Nutrition</span>
+                    <span class="skill-pill">Dietary Assessment</span>
+                    <span class="skill-pill">Health &amp; Wellbeing</span>
+                    <span class="skill-pill">First Aid &amp; Emergency Response</span>
+                </div>
+            </div>
+
+            <div class="reveal bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 hover:border-sky-400/60 shadow-sm card-interactive">
+                <div class="w-11 h-11 rounded-2xl bg-sky-100 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 flex items-center justify-center text-lg mb-4">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-4">Tech, Data &amp; Creative</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-pill">Data Analysis</span>
+                    <span class="skill-pill">AI Essentials</span>
+                    <span class="skill-pill">Molecular Docking</span>
+                    <span class="skill-pill">Social Media Content Creation</span>
+                    <span class="skill-pill">Marketing Assistance</span>
+                    <span class="skill-pill">Pharmaceutical Selling Skills</span>
+                    <span class="skill-pill">Supply Chain of Medicines</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. CERTIFICATES GALLERY (ALL 23 PRELOADED) -->
+    <!-- ========================================== -->
+    <section id="certificates" class="py-16 sm:py-20 bg-white dark:bg-slate-900/60 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand-700 dark:text-emeraldBrand-400">Continuous Learning</span>
+                    <h2 class="text-3xl font-extrabold mt-2 text-slate-900 dark:text-white">Certificates &amp; Credentials</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Browse all verified courses, webinars, and professional training programs.</p>
+                </div>
+
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input id="cert-search" type="text" oninput="renderCertificates(true)" placeholder="Search certificates or issuer..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand-500">
+                </div>
+            </div>
+
+            <div id="cert-filter-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8 reveal"></div>
+
+            <div id="certificates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. CREATIVE DESIGNS & PROJECTS GALLERY     -->
+    <!-- ========================================== -->
+    <section id="designs" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-goldAccent-600 dark:text-goldAccent-400">Visual Showcase</span>
+                <h2 class="text-3xl font-extrabold mt-2 text-slate-900 dark:text-white">Creative Designs &amp; Projects</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Social media visuals, medical infographics, and awareness campaign designs. Click any card to inspect.</p>
+            </div>
+        </div>
+
+        <div id="designs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 7. CONTACT & FOOTER                        -->
+    <!-- ========================================== -->
+    <section id="contact" class="py-16 max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="reveal bg-gradient-to-br from-emeraldBrand-800 to-slate-900 text-white rounded-3xl p-8 sm:p-12 shadow-xl text-center relative overflow-hidden">
+            <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-emeraldBrand-400/20 rounded-full blur-2xl"></div>
+            <div class="absolute -top-16 -right-16 w-48 h-48 bg-goldAccent-400/15 rounded-full blur-2xl"></div>
+
+            <div class="relative z-10 max-w-xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-widest text-emeraldBrand-300">Get In Touch</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-3">Let's Connect &amp; Collaborate</h2>
+                <p class="text-sm sm:text-base text-slate-300 mb-8 leading-relaxed">
+                    Open to learning from professionals, collaborating on impactful healthcare or creative projects, and exploring opportunities in the pharmaceutical industry.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://www.linkedin.com/in/amira-elnahas-6788392a8/" target="_blank" rel="noopener noreferrer"
+                       class="px-6 py-3.5 rounded-2xl bg-white text-emeraldBrand-900 hover:bg-emeraldBrand-50 font-bold text-sm transition shadow-lg hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-brands fa-linkedin text-base text-sky-600"></i> Connect on LinkedIn
+                    </a>
+                    <a id="contact-email-link" href="mailto:amira.elnahas@example.com"
+                       class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/20 font-bold text-sm transition hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-regular fa-envelope"></i> <span id="contact-email-text">amira.elnahas@example.com</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <p>&copy; 2027 <strong>Amira Elnahas</strong> (Amira Gomaa). All rights reserved.</p>
+            <div class="flex items-center gap-4">
+                <span class="hidden sm:inline">Crafted for LinkedIn &amp; Professional Growth</span>
+                <button onclick="openPinModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 font-semibold transition" title="Owner Admin Login">
+                    <i class="fa-solid fa-lock text-[10px]"></i> Admin
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- APPLICATION LOGIC                          -->
+    <!-- ========================================== -->
+    <script>
+        const STORAGE_KEY = 'amira_elnahas_portfolio_v2';
+
+        const CERT_CATEGORIES = [
+            'All',
+            'Nutrition & Health',
+            'Clinical Pharmacy',
+            'Regulatory & Research',
+            'First Aid & Emergency',
+            'Business, AI & Career'
+        ];
+
+        const DEFAULT_CERTIFICATES = [
+            { id: 1, title: 'Nutrition Essentials In Practice', issuer: 'Limitless Naturals', date: 'Jan 2026', category: 'Nutrition & Health', credId: 'A0010766775776' },
+            { id: 2, title: 'Nutrition and Wellbeing', issuer: 'University of Aberdeen', date: 'Jan 2026', category: 'Nutrition & Health', credId: '' },
+            { id: 3, title: 'Minimum Dietary Diversity for Women', issuer: 'FAO', date: '', category: 'Nutrition & Health', credId: '0735525008AG' },
+            { id: 4, title: 'Clinical Nutrition: From Theory to Therapy', issuer: 'Plan P', date: 'Jul 2026', category: 'Nutrition & Health', credId: '' },
+
+            { id: 5, title: 'Chronic kidney disease in adults: diagnosis and management', issuer: 'BMJ Group', date: 'Jan 2026', category: 'Clinical Pharmacy', credId: '' },
+            { id: 6, title: 'Between a Rock and a Hard Plaque (LDL-C, ASCVD & PCSK9 Inhibitors)', issuer: 'ASHP', date: 'Oct 2026', category: 'Clinical Pharmacy', credId: '25417B' },
+            { id: 7, title: 'Antimicrobial Stewardship: Optimization of Antibiotic Practices', issuer: 'Stanford University School of Medicine', date: '', category: 'Clinical Pharmacy', credId: '' },
+            { id: 8, title: 'Diabetes Is Primary', issuer: 'American Diabetes Association', date: 'Aug 2026', category: 'Clinical Pharmacy', credId: '' },
+            { id: 9, title: 'Medication Management & Safety', issuer: 'Plan P', date: 'Aug 2026', category: 'Clinical Pharmacy', credId: '' },
+            { id: 10, title: 'Clinical Pharmacy Webinar', issuer: 'Erteqaa Academy', date: 'Aug 2026', category: 'Clinical Pharmacy', credId: '' },
+            { id: 11, title: "The Pharmacist's Guide to Evidence-Based Antimicrobial Practice", issuer: 'Plan P', date: 'Jul 2026', category: 'Clinical Pharmacy', credId: '' },
+            { id: 12, title: 'Discover the World of Pharmacovigilance and the Hidden Side of Medicines', issuer: 'Plan P', date: '', category: 'Clinical Pharmacy', credId: '' },
+
+            { id: 13, title: 'Regulatory Digital Transformation in Egypt – EDA Marketing Authorization Submission Portal', issuer: 'RA Community & MODREG', date: '', category: 'Regulatory & Research', credId: '' },
+            { id: 14, title: 'EDA Regulatory Updates & CTD Dossier Requirements', issuer: 'Nawah Scientific', date: 'Nov 2026', category: 'Regulatory & Research', credId: '' },
+            { id: 15, title: 'Molecular Docking: From Preparation to Analysis', issuer: 'Research Support Center', date: 'Jan 2026', category: 'Regulatory & Research', credId: '' },
+
+            { id: 16, title: 'First Aid Training', issuer: 'Plan P', date: 'Sep 2026', category: 'First Aid & Emergency', credId: '' },
+            { id: 17, title: 'First Aid & Emergency Response Training', issuer: 'Edraak', date: 'Aug 2026', category: 'First Aid & Emergency', credId: '' },
+            { id: 18, title: 'Code Blue Event', issuer: 'Plan P', date: 'Jan 2026', category: 'First Aid & Emergency', credId: '' },
+
+            { id: 19, title: 'Beyond the Pharmacy: Mastering the Supply Chain of Medicines', issuer: 'EVA pharma', date: 'Sep 2026', category: 'Business, AI & Career', credId: 'A008566165058' },
+            { id: 20, title: 'Pharmaceutical Selling Skills', issuer: 'MedSpark eLearning', date: 'Sep 2026', category: 'Business, AI & Career', credId: '' },
+            { id: 21, title: "Pharmacist's Administrative Career Path", issuer: 'Plan P', date: 'Aug 2026', category: 'Business, AI & Career', credId: '' },
+            { id: 22, title: 'AI Essentials 2026', issuer: 'Canva', date: 'Nov 2026', category: 'Business, AI & Career', credId: '7db420' },
+            { id: 23, title: '16-Day Online Training Program ("From Learning to Earning")', issuer: 'Top 50 Women Forum & Ministry of Communications and Information Technology', date: 'Dec 2026', category: 'Business, AI & Career', credId: '' }
+        ];
+
+        const DEFAULT_DESIGNS = [
+            {
+                id: 101,
+                title: 'Medical Awareness Post',
+                category: 'Social Media Post',
+                description: 'Concept showcase — Replace or delete this placeholder anytime in Admin Mode.',
+                image: 'https://placehold.co/800x600/0f766e/ffffff?text=Medical+Awareness+Post'
+            },
+            {
+                id: 102,
+                title: 'Pharmacy Educational Infographic',
+                category: 'Medical Infographic',
+                description: 'Concept showcase — Ideal for patient education visuals, dosing tips, and medication guides.',
+                image: 'https://placehold.co/800x600/115e59/d4a853?text=Pharmacy+Infographic'
+            },
+            {
+                id: 103,
+                title: 'Health Campaign Design',
+                category: 'Health Campaign',
+                description: 'Concept showcase — Upload your own campaign artwork and posters here.',
+                image: 'https://placehold.co/800x600/1e293b/5eead4?text=Health+Campaign+Design'
+            }
+        ];
+
+        let state = {
+            theme: 'light',
+            adminPin: '2027',
+            email: 'amira.elnahas@example.com',
+            profilePhoto: '',
+            certificates: DEFAULT_CERTIFICATES,
+            designs: DEFAULT_DESIGNS
+        };
+
+        let isAdminUnlocked = false;
+        let activeCertCategory = 'All';
+
+        // Scroll progress bar
+        window.addEventListener('scroll', () => {
+            const winHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = winHeight > 0 ? (window.scrollY / winHeight) * 100 : 0;
+            document.getElementById('scroll-progress').style.width = `${scrolled}%`;
+        }, { passive: true });
+
+        // IntersectionObserver for scroll reveal & stat counters
+        let statsAnimated = false;
+        function initScrollAnimations() {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry, idx) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, (idx % 4) * 60);
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // Animated Counters
+            const statsBar = document.getElementById('stats-bar');
+            if (statsBar) {
+                const counterObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !statsAnimated) {
+                            statsAnimated = true;
+                            document.querySelectorAll('.stat-counter').forEach(counter => {
+                                const target = parseInt(counter.dataset.target, 10) || 0;
+                                animateCounter(counter, target, 1100);
+                            });
+                            counterObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.3 });
+                counterObserver.observe(statsBar);
+            }
+        }
+
+        function animateCounter(el, target, duration) {
+            const startTime = performance.now();
+            function tick(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.round(eased * target);
+                if (progress < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    el.textContent = target;
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function styleSkillPills() {
+            document.querySelectorAll('.skill-pill').forEach(el => {
+                el.className = 'skill-pill px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm hover:border-emeraldBrand-400 transition';
+            });
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('amira_elnahas_portfolio_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
+                }
+            } catch (err) {
+                console.warn('Could not load saved portfolio state:', err);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                showToast('Storage full — try uploading a smaller image.', 'warning');
+            }
+        }
+
+        function showToast(msg, type = 'success') {
+            const c = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const bg = type === 'error' ? 'bg-rose-600' : type === 'warning' ? 'bg-amber-500' : 'bg-emeraldBrand-700';
+            el.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-[-8px] pointer-events-auto`;
+            el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${escapeHtml(msg)}</span>`;
+            c.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-[-8px]'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-[-8px]');
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+
+        let pendingConfirmFn = null;
+        function askConfirm(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            pendingConfirmFn = onConfirm;
+            const m = document.getElementById('confirm-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        document.getElementById('confirm-cancel-btn').onclick = () => {
+            const m = document.getElementById('confirm-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            pendingConfirmFn = null;
+        };
+        document.getElementById('confirm-ok-btn').onclick = () => {
+            if (pendingConfirmFn) pendingConfirmFn();
+            const m = document.getElementById('confirm-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            pendingConfirmFn = null;
+        };
+
+        function applyTheme() {
+            const isDark = state.theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun text-goldAccent-400 text-sm' : 'fa-solid fa-moon text-sm';
+        }
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            applyTheme();
+            saveState();
+        }
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function renderProfile() {
+            const img = document.getElementById('hero-photo');
+            const mono = document.getElementById('hero-monogram');
+            if (state.profilePhoto) {
+                img.src = state.profilePhoto;
+                img.classList.remove('hidden');
+                mono.classList.add('hidden');
+            } else {
+                img.classList.add('hidden');
+                mono.classList.remove('hidden');
+            }
+            document.getElementById('contact-email-text').textContent = state.email;
+            document.getElementById('contact-email-link').href = `mailto:${state.email}`;
+        }
+
+        function handleProfilePhotoUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                state.profilePhoto = e.target.result;
+                saveState();
+                renderProfile();
+                showToast('Profile photo updated!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderCertFilterTabs() {
+            const tabsEl = document.getElementById('cert-filter-tabs');
+            tabsEl.innerHTML = CERT_CATEGORIES.map(cat => {
+                const count = cat === 'All' ? state.certificates.length : state.certificates.filter(c => c.category === cat).length;
+                const active = cat === activeCertCategory;
+                return `
+                    <button onclick="setCertCategory('${cat}')"
+                        class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 border ${active
+                            ? 'bg-emeraldBrand-700 text-white border-emeraldBrand-700 shadow-md scale-[1.03]'
+                            : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emeraldBrand-400'}">
+                        ${cat} <span class="ml-1 opacity-75">(${count})</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCertCategory(cat) {
+            activeCertCategory = cat;
+            renderCertFilterTabs();
+            renderCertificates(true);
+        }
+
+        function renderCertificates(animateGrid = false) {
+            const total = state.certificates.length;
+            const certCounter = document.getElementById('stat-certs-counter');
+            if (certCounter) {
+                certCounter.dataset.target = total;
+                if (statsAnimated) certCounter.textContent = total;
+            }
+            document.getElementById('hero-cert-btn-count').textContent = total;
+            renderCertFilterTabs();
+
+            const query = (document.getElementById('cert-search')?.value || '').trim().toLowerCase();
+            const filtered = state.certificates.filter(c => {
+                const matchesCat = activeCertCategory === 'All' || c.category === activeCertCategory;
+                const matchesQuery = !query ||
+                    c.title.toLowerCase().includes(query) ||
+                    c.issuer.toLowerCase().includes(query) ||
+                    (c.credId && c.credId.toLowerCase().includes(query));
+                return matchesCat && matchesQuery;
+            });
+
+            const grid = document.getElementById('certificates-grid');
+            if (animateGrid) {
+                grid.classList.remove('grid-fade');
+                void grid.offsetWidth;
+                grid.classList.add('grid-fade');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-400 text-sm">No certificates match your search.</div>`;
+                return;
+            }
+
+            const catColors = {
+                'Nutrition & Health': 'bg-emeraldBrand-50 text-emeraldBrand-800 dark:bg-emeraldBrand-900/40 dark:text-emeraldBrand-300',
+                'Clinical Pharmacy': 'bg-sky-50 text-sky-800 dark:bg-sky-900/30 dark:text-sky-300',
+                'Regulatory & Research': 'bg-indigo-50 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300',
+                'First Aid & Emergency': 'bg-rose-50 text-rose-800 dark:bg-rose-900/30 dark:text-rose-300',
+                'Business, AI & Career': 'bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300'
+            };
+
+            grid.innerHTML = filtered.map(c => `
+                <article class="group relative bg-slate-50 dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-emeraldBrand-400/70 card-interactive flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg ${catColors[c.category] || catColors['Clinical Pharmacy']}">${escapeHtml(c.category)}</span>
+                            ${isAdminUnlocked ? `
+                                <button onclick="deleteCertificate(${c.id})" class="w-7 h-7 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 flex items-center justify-center transition" title="Delete certificate">
+                                    <i class="fa-regular fa-trash-can text-xs"></i>
+                                </button>
+                            ` : `<i class="fa-solid fa-certificate text-goldAccent-500/85 text-sm"></i>`}
+                        </div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug mb-2">${escapeHtml(c.title)}</h3>
+                        <p class="text-xs font-semibold text-emeraldBrand-700 dark:text-emeraldBrand-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-building-columns text-[11px]"></i> ${escapeHtml(c.issuer)}
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                        <span>${c.date ? `<i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(c.date)}` : 'Verified Credential'}</span>
+                        ${c.credId ? `<span class="font-mono bg-white dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[10px]">ID: ${escapeHtml(c.credId)}</span>` : ''}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function deleteCertificate(id) {
+            askConfirm('Delete Certificate', 'Remove this certificate from your portfolio?', () => {
+                state.certificates = state.certificates.filter(c => c.id !== id);
+                saveState();
+                renderCertificates(true);
+                showToast('Certificate deleted');
+            });
+        }
+
+        function renderDesigns() {
+            const grid = document.getElementById('designs-grid');
+            if (state.designs.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-400 text-sm">No designs added yet.</div>`;
+                return;
+            }
+            grid.innerHTML = state.designs.map(d => `
+                <article class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm card-interactive flex flex-col">
+                    <div class="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden cursor-pointer" onclick="openLightbox(${d.id})">
+                        <img src="${d.image}" alt="${escapeHtml(d.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/35 transition flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 transition px-4 py-2 rounded-xl bg-white/95 text-slate-900 text-xs font-bold shadow-lg flex items-center gap-1.5">
+                                <i class="fa-solid fa-expand"></i> View Design
+                            </span>
+                        </div>
+                        ${isAdminUnlocked ? `
+                            <button onclick="event.stopPropagation(); deleteDesign(${d.id})" class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-rose-600 text-white hover:bg-rose-700 shadow-md flex items-center justify-center transition" title="Delete design">
+                                <i class="fa-regular fa-trash-can text-xs"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold text-goldAccent-600 dark:text-goldAccent-400 uppercase tracking-wide">${escapeHtml(d.category)}</span>
+                            <h3 class="font-bold text-base text-slate-900 dark:text-white mt-1 mb-1.5">${escapeHtml(d.title)}</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${escapeHtml(d.description || '')}</p>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openLightbox(id) {
+            const d = state.designs.find(item => item.id === id);
+            if (!d) return;
+            document.getElementById('lightbox-img').src = d.image;
+            document.getElementById('lightbox-cat').textContent = d.category;
+            document.getElementById('lightbox-title').textContent = d.title;
+            document.getElementById('lightbox-desc').textContent = d.description || '';
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+        }
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+        }
+        function deleteDesign(id) {
+            askConfirm('Delete Design', 'Remove this design from your gallery?', () => {
+                state.designs = state.designs.filter(d => d.id !== id);
+                saveState();
+                renderDesigns();
+                showToast('Design removed');
+            });
+        }
+
+        // Admin Mode
+        function openPinModal() {
+            if (isAdminUnlocked) {
+                showToast('Admin Mode is already unlocked');
+                return;
+            }
+            document.getElementById('admin-pin-input').value = '';
+            const m = document.getElementById('pin-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+        function closePinModal() {
+            const m = document.getElementById('pin-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            if (entered === state.adminPin) {
+                isAdminUnlocked = true;
+                closePinModal();
+                document.getElementById('admin-toolbar').classList.remove('hidden');
+                renderCertificates();
+                renderDesigns();
+                showToast('Admin Mode unlocked! Only you can edit now.');
+            } else {
+                showToast('Incorrect PIN. Please try again.', 'error');
+            }
+        }
+        function lockAdminMode() {
+            isAdminUnlocked = false;
+            document.getElementById('admin-toolbar').classList.add('hidden');
+            renderCertificates();
+            renderDesigns();
+            showToast('Portfolio locked to Read-Only Public View.');
+        }
+
+        function openCertModal() {
+            const m = document.getElementById('cert-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeCertModal() {
+            const m = document.getElementById('cert-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function saveNewCertificate(e) {
+            e.preventDefault();
+            state.certificates.unshift({
+                id: Date.now(),
+                title: document.getElementById('new-cert-title').value.trim(),
+                issuer: document.getElementById('new-cert-issuer').value.trim(),
+                date: document.getElementById('new-cert-date').value.trim(),
+                category: document.getElementById('new-cert-cat').value,
+                credId: document.getElementById('new-cert-id').value.trim()
+            });
+            e.target.reset();
+            saveState();
+            closeCertModal();
+            renderCertificates(true);
+            showToast('New certificate added!');
+        }
+
+        function openDesignModal() {
+            const m = document.getElementById('design-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeDesignModal() {
+            const m = document.getElementById('design-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function saveNewDesign(e) {
+            e.preventDefault();
+            const file = document.getElementById('new-design-file').files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                state.designs.unshift({
+                    id: Date.now(),
+                    title: document.getElementById('new-design-title').value.trim(),
+                    category: document.getElementById('new-design-cat').value,
+                    description: document.getElementById('new-design-desc').value.trim(),
+                    image: ev.target.result
+                });
+                e.target.reset();
+                saveState();
+                closeDesignModal();
+                renderDesigns();
+                showToast('Creative design uploaded!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openSettingsModal() {
+            document.getElementById('setting-email-input').value = state.email;
+            document.getElementById('setting-pin-input').value = '';
+            const m = document.getElementById('settings-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeSettingsModal() {
+            const m = document.getElementById('settings-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function saveSettings(e) {
+            e.preventDefault();
+            const newEmail = document.getElementById('setting-email-input').value.trim();
+            const newPin = document.getElementById('setting-pin-input').value.trim();
+            if (newEmail) state.email = newEmail;
+            if (newPin) state.adminPin = newPin;
+            saveState();
+            renderProfile();
+            closeSettingsModal();
+            showToast('Owner settings updated!');
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[s]);
+        }
+
+        window.onload = function () {
+            loadState();
+            applyTheme();
+            styleSkillPills();
+            renderProfile();
+            renderCertificates();
+            renderDesigns();
+            initScrollAnimations();
+        };
+    </script>
+</body>
+</html>
